@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VideoWeave &mdash; Unlocking Geometric Consistency in Video Generation via Joint Geometry-Video Modeling</title>
+
+  <meta name="description" content="VideoWeave unlocks geometric consistency in video generation through joint geometry-video modeling with implicit geometry latents.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="static/css/style.css?v=26">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- =================================================== TITLE / HERO -->
+  <header class="title-hero">
+    <video class="title-bg" src="static/videos/hero.mp4?h=4" poster="static/videos/hero.jpg?h=4"
+           autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="title-veil" aria-hidden="true"></div>
+
+    <div class="title-inner">
+      <h1 class="wordmark"
+          aria-label="VideoWeave: Unlocking Geometric Consistency in Video Generation via Joint Geometry-Video Modeling">
+        <span class="wm-video" aria-hidden="true">Video</span><span class="wm-weave" aria-hidden="true">Weave</span>
+      </h1>
+
+      <p class="title-sub" aria-hidden="true">
+        Unlocking Geometric Consistency in Video Generation via Joint Geometry-Video Modeling
+      </p>
+    </div>
+
+    <a class="scroll-hint" href="#results" aria-label="Scroll to results">&#8595;</a>
+  </header>
+
+  <!-- =================================================== TEASER -->
+  <section id="overview">
+    <div class="sec-head">
+      <h2>Abstract</h2>
+    </div>
+    <figure class="teaser">
+      <figcaption>
+        Large-scale video diffusion models often fail to preserve 3D structure over time,
+      causing geometric drift and implausible motion under viewpoint changes. VideoWeave
+      is a latent-space post-training framework that uses implicit geometry-model features
+      to constrain the generative distribution without relying on explicit reconstructed
+      depth maps, point clouds, or 3D structures. It adapts geometry features into latents,
+      jointly models them with video latents in a shared denoising space, and distills the
+      resulting joint score field into an efficient generator. Together with GeoVid-80K,
+      VideoWeave improves geometric coherence while preserving strong visual quality for
+      text-to-video and image-to-video generation.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- =================================================== TEASER -->
+  <section id="overview">
+    <div class="sec-head">
+      <h2>Overview</h2>
+    </div>
+    <figure class="teaser">
+      <img src="static/images/teaser.png"
+           alt="VideoWeave overview: joint geometry-video modeling for geometrically consistent video generation">
+      <figcaption>
+        We present <strong>VideoWeave</strong>, a latent-space post-training framework
+        that changes the role of geometry from an explicit reconstruction-derived
+        guidance signal into a temporary latent companion of the video during training.
+        The framework progressively adapts implicit geometry features, learns a unified
+        geometry-video denoising space, and distills the joint score field into a compact
+        student generator. At inference time, the geometry latent is discarded, enabling
+        efficient video generation with a distilled 3D-aware prior.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- =================================================== RESULTS -->
+  <section id="results">
+    <div class="sec-head">
+      <h2>Results</h2>
+    </div>
+    <p class="section-text">
+      VideoWeave is evaluated in both text-to-video and image-to-video settings. Across
+      video quality, 3D reconstruction consistency, and epipolar consistency metrics, it
+      improves spatial coherence and long-range geometric stability while maintaining
+      competitive visual fidelity.
+    </p>
+
+    <div class="results-stack">
+      <div class="result-block" id="t2v-results">
+        <div class="result-heading">
+          <span class="result-tag">T2V</span>
+          <h3>Text-to-video Results</h3>
+        </div>
+        <p class="result-note">
+          Text-conditioned generations preserve scene structure across extended camera
+          motion while keeping object appearance and layout coherent over time.
+        </p>
+        <div class="long-grid result-grid">
+          <figure class="tile">
+            <video src="static/videos/long/1.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <figcaption class="meta">
+              <span class="label">Sample 01</span>
+              <span class="id">T2V</span>
+            </figcaption>
+          </figure>
+          <figure class="tile">
+            <video src="static/videos/long/2.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <figcaption class="meta">
+              <span class="label">Sample 02</span>
+              <span class="id">T2V</span>
+            </figcaption>
+          </figure>
+          <figure class="tile">
+            <video src="static/videos/long/3.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <figcaption class="meta">
+              <span class="label">Sample 03</span>
+              <span class="id">T2V</span>
+            </figcaption>
+          </figure>
+          <figure class="tile">
+            <video src="static/videos/long/4.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <figcaption class="meta">
+              <span class="label">Sample 04</span>
+              <span class="id">T2V</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="result-block" id="i2v-results">
+        <div class="result-heading">
+          <span class="result-tag">I2V</span>
+          <h3>Image-to-video Results</h3>
+        </div>
+        <p class="result-note">
+          Image-conditioned generations extend the input view with stable geometry,
+          consistent camera trajectories, and reduced drift across long horizons.
+        </p>
+        <div class="long-grid result-grid">
+          <figure class="tile">
+            <video src="static/videos/long/5.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <figcaption class="meta">
+              <span class="label">Sample 01</span>
+              <span class="id">I2V</span>
+            </figcaption>
+          </figure>
+          <figure class="tile">
+            <video src="static/videos/long/6.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <figcaption class="meta">
+              <span class="label">Sample 02</span>
+              <span class="id">I2V</span>
+            </figcaption>
+          </figure>
+          <figure class="tile">
+            <video src="static/videos/long/7.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <figcaption class="meta">
+              <span class="label">Sample 03</span>
+              <span class="id">I2V</span>
+            </figcaption>
+          </figure>
+          <figure class="tile">
+            <video src="static/videos/long/8.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <figcaption class="meta">
+              <span class="label">Sample 04</span>
+              <span class="id">I2V</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="result-block" id="comparison">
+        <div class="result-heading">
+          <span class="result-tag">Compare</span>
+          <h3>Qualitative Comparison</h3>
+        </div>
+        <p class="result-note">
+          Compared with recent baselines, VideoWeave produces more temporally stable
+          videos with consistent scene layout, object geometry, and camera motion.
+        </p>
+
+        <div class="compare-stack" data-cmp-grid>
+          <div class="cmp-group">
+            <div class="cmp-subhead">
+              <span>T2V</span>
+              <strong>Wan / GeoVideo / Ours</strong>
+            </div>
+            <div class="cmp">
+
+              <!-- 1st_30 -->
+              <figure class="cmp-cell">
+                <figcaption class="lbl">Wan</figcaption>
+                <video data-strip="t2v_1st_30" src="static/videos/compare/wan.mp4?h=8" loop muted playsinline preload="none"></video>
+              </figure>
+              <figure class="cmp-cell">
+                <figcaption class="lbl">GeoVideo</figcaption>
+                <video data-strip="t2v_1st_30" src="static/videos/compare/geovideo.mp4?h=8" loop muted playsinline preload="none"></video>
+              </figure>
+              <figure class="cmp-cell is-ours">
+                <figcaption class="lbl">Ours</figcaption>
+                <video data-strip="t2v_1st_30" src="static/videos/compare/ours.mp4?h=8" loop muted playsinline preload="none"></video>
+              </figure>
+
+              <!-- 1st_34 -->
+              <figure class="cmp-cell">
+                <figcaption class="lbl">Wan</figcaption>
+                <video data-strip="t2v_1st_34" src="static/videos/compare/wan-1-pointcloud_accumulation.mp4?h=8" loop muted playsinline preload="none"></video>
+              </figure>
+              <figure class="cmp-cell">
+                <figcaption class="lbl">GeoVideo</figcaption>
+                <video data-strip="t2v_1st_34" src="static/videos/compare/geovideo-1-pointcloud_accumulation.mp4?h=8" loop muted playsinline preload="none"></video>
+              </figure>
+              <figure class="cmp-cell is-ours">
+                <figcaption class="lbl">Ours</figcaption>
+                <video data-strip="t2v_1st_34" src="static/videos/compare/ours-1-pointcloud_accumulation.mp4?h=8" loop muted playsinline preload="none"></video>
+              </figure>
+
+            </div>
+          </div>
+
+          <div class="cmp-group">
+            <div class="cmp-subhead">
+              <span>I2V</span>
+              <strong>ViewCrafter / Gen3C / Ours</strong>
+            </div>
+            <div class="cmp">
+
+              <!-- 3rd_195 -->
+              <figure class="cmp-cell">
+                <figcaption class="lbl">ViewCrafter</figcaption>
+                <video data-strip="i2v_3rd_195" src="static/videos/i2v/viewcrafter.mp4" loop muted playsinline preload="none"></video>
+              </figure>
+              <figure class="cmp-cell">
+                <figcaption class="lbl">Gen3C</figcaption>
+                <video data-strip="i2v_3rd_195" src="static/videos/i2v/gen3c.mp4" loop muted playsinline preload="none"></video>
+              </figure>
+              <figure class="cmp-cell is-ours">
+                <figcaption class="lbl">Ours</figcaption>
+                <video data-strip="i2v_3rd_195" src="static/videos/i2v/ours.mp4" loop muted playsinline preload="none"></video>
+              </figure>
+
+              <!-- 3rd_178 -->
+              <figure class="cmp-cell">
+                <figcaption class="lbl">ViewCrafter</figcaption>
+                <video data-strip="i2v_3rd_178" src="static/videos/i2v/viewcrafter_points.mp4" loop muted playsinline preload="none"></video>
+              </figure>
+              <figure class="cmp-cell">
+                <figcaption class="lbl">Gen3C</figcaption>
+                <video data-strip="i2v_3rd_178" src="static/videos/i2v/gen3c_points.mp4" loop muted playsinline preload="none"></video>
+              </figure>
+              <figure class="cmp-cell is-ours">
+                <figcaption class="lbl">Ours</figcaption>
+                <video data-strip="i2v_3rd_178" src="static/videos/i2v/ours_points.mp4" loop muted playsinline preload="none"></video>
+              </figure>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>VideoWeave</span>
+    <span class="mono">project page</span>
+  </div>
+
+</div>
+
+<script defer src="static/js/main.js?v=10"></script>
+
+</body>
+</html>
