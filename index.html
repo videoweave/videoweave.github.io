@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 
-  <link rel="stylesheet" href="static/css/style.css?v=26">
+  <link rel="stylesheet" href="static/css/style.css?v=28">
 </head>
 <body>
 
@@ -182,6 +182,61 @@
         </div>
       </div>
 
+      <div class="result-block" id="joint-results">
+        <div class="result-heading">
+          <span class="result-tag">Joint</span>
+          <h3>Joint Generation Results</h3>
+        </div>
+        <p class="result-note">
+          VideoWeave jointly denoises video latents and compressed
+          geometry-feature latents, producing both the final video and its geometry-feature
+          companion. The geometry features participate only during joint denoising and are
+          discarded after denoising is complete.
+        </p>
+        <div class="feature-grid result-grid">
+          <figure class="tile">
+            <video data-strip="joint_0" src="static/videos/feature/0.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <video class="feature-geometry" data-strip="joint_0" src="static/videos/feature/0_geometry.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <figcaption class="meta">
+              <span class="label">Sample 01</span>
+              <span class="id">Joint</span>
+            </figcaption>
+          </figure>
+          <figure class="tile">
+            <video data-strip="joint_1" src="static/videos/feature/1.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <video class="feature-geometry" data-strip="joint_1" src="static/videos/feature/1_geometry.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <figcaption class="meta">
+              <span class="label">Sample 02</span>
+              <span class="id">Joint</span>
+            </figcaption>
+          </figure>
+          <figure class="tile">
+            <video data-strip="joint_2" src="static/videos/feature/2.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <video class="feature-geometry" data-strip="joint_2" src="static/videos/feature/2_geometry.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <figcaption class="meta">
+              <span class="label">Sample 03</span>
+              <span class="id">Joint</span>
+            </figcaption>
+          </figure>
+          <figure class="tile">
+            <video data-strip="joint_3" src="static/videos/feature/3.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <video class="feature-geometry" data-strip="joint_3" src="static/videos/feature/3_geometry.mp4?h=8"
+                   loop muted playsinline preload="none"></video>
+            <figcaption class="meta">
+              <span class="label">Sample 04</span>
+              <span class="id">Joint</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
       <div class="result-block" id="comparison">
         <div class="result-heading">
           <span class="result-tag">Compare</span>
@@ -280,7 +335,7 @@
 
 </div>
 
-<script defer src="static/js/main.js?v=10"></script>
+<script defer src="static/js/main.js?v=11"></script>
 
 </body>
 </html>
